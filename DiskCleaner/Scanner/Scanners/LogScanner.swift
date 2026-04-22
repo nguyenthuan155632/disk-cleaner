@@ -13,7 +13,7 @@ struct LogScanner {
             guard let enumerator = fm.enumerator(
                 at: path,
                 includingPropertiesForKeys: [.fileSizeKey, .isDirectoryKey],
-                options: [.skipsHiddenFiles]
+                options: []
             ) else { continue }
             for case let url as URL in enumerator {
                 guard let values = try? url.resourceValues(forKeys: [.fileSizeKey, .isDirectoryKey]),

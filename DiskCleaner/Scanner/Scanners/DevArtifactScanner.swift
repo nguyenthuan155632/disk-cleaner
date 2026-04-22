@@ -28,8 +28,11 @@ struct DevArtifactScanner {
         }
 
         // node_modules and .gradle — search home directory, depth-limited to avoid full scan
-        let home = fm.urls(for: .userDirectory, in: .userDomainMask).first ?? URL(fileURLWithPath: NSHomeDirectory())
-        items += findNamedDirectories(named: ["node_modules", ".gradle"], under: home, maxDepth: 6, fm: fm)
+        let home = fm.homeDirectoryForCurrentUser
+        let nodeAndGradleItems = await Task.detached(priority: .utility) {
+            self.findNamedDirectories(named: ["node_modules", ".gradle"], under: home, maxDepth: 6, fm: fm)
+        }.value
+        items += nodeAndGradleItems
 
         return items.sorted { $0.size > $1.size }
     }

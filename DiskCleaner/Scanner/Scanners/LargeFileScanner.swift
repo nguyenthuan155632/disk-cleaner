@@ -5,7 +5,7 @@ struct LargeFileScanner {
 
     func scan() async -> [FileItem] {
         let fm = FileManager.default
-        guard let home = fm.urls(for: .userDirectory, in: .userDomainMask).first else { return [] }
+        let home = fm.homeDirectoryForCurrentUser
 
         var items: [FileItem] = []
         let resourceKeys: Set<URLResourceKey> = [.fileSizeKey, .isDirectoryKey, .isSymbolicLinkKey, .isRegularFileKey]

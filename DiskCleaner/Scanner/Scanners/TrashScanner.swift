@@ -3,7 +3,7 @@ import Foundation
 struct TrashScanner {
     func scan() async -> [FileItem] {
         let fm = FileManager.default
-        guard let home = fm.urls(for: .userDirectory, in: .userDomainMask).first else { return [] }
+        let home = fm.homeDirectoryForCurrentUser
         let trash = home.appending(path: ".Trash")
 
         guard let contents = try? fm.contentsOfDirectory(
