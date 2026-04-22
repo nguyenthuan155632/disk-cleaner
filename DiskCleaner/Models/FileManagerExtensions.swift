@@ -13,7 +13,7 @@ extension FileManager {
         guard let enumerator = enumerator(
             at: url,
             includingPropertiesForKeys: [.fileSizeKey],
-            options: [.skipsHiddenFiles]
+            options: []
         ) else { return 0 }
         return enumerator
             .compactMap { $0 as? URL }
