@@ -1,0 +1,24 @@
+name: DiskCleaner
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+
+targets:
+  DiskCleaner:
+    type: application
+    platform: macOS
+    sources:
+      - path: DiskCleaner
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.diskcleanerapp
+        INFOPLIST_FILE: DiskCleaner/Info.plist
+        CODE_SIGN_ENTITLEMENTS: DiskCleaner/DiskCleaner.entitlements
+        PRODUCT_NAME: DiskCleaner
+        ENABLE_HARDENED_RUNTIME: YES
