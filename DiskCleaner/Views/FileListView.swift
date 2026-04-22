@@ -51,7 +51,7 @@ struct FileListView: View {
                 Spacer()
 
                 Button("Select All") {
-                    if selectedItems.count == filteredItems.count {
+                    if Set(filteredItems).isSubset(of: selectedItems) {
                         selectedItems = []
                     } else {
                         selectedItems = Set(filteredItems)
