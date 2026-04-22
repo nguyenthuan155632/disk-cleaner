@@ -4,7 +4,7 @@ import SwiftUI
 struct DiskCleanerApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Text("DiskCleaner")
         }
     }
 }

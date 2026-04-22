@@ -1,0 +1,370 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		39DB1212FD76F54B2C8FA3EF /* DiskCleanerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0037881DF68294C84C9AFF87 /* DiskCleanerApp.swift */; };
+45F928ADF6ADA30873D071E2 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16389D714AE6FEDFDD770203 /* Category.swift */; };
+		75F4238C205EC33E57131AAA /* FileManagerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17ED297A496719A70395646D /* FileManagerExtensions.swift */; };
+		7F7D36984D42BEEE892FB4D3 /* ScanResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3463CF74FB64771B938D4D2 /* ScanResult.swift */; };
+		9D16C341AC6E8391013ADB15 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127C5FBCA54DE93B16072170 /* Theme.swift */; };
+		C29259105106F811E37FF997 /* FileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A24E17EACABB78273EFE620F /* FileItem.swift */; };
+		C871A0053FF8F93F30321D88 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47CA03462C946EDFADF2E1E7 /* Formatters.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0037881DF68294C84C9AFF87 /* DiskCleanerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskCleanerApp.swift; sourceTree = "<group>"; };
+		127C5FBCA54DE93B16072170 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		16389D714AE6FEDFDD770203 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		17ED297A496719A70395646D /* FileManagerExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileManagerExtensions.swift; sourceTree = "<group>"; };
+47CA03462C946EDFADF2E1E7 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		A24E17EACABB78273EFE620F /* FileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileItem.swift; sourceTree = "<group>"; };
+		A86AE43C8F319647B12C252F /* DiskCleaner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DiskCleaner.entitlements; sourceTree = "<group>"; };
+		C49609F5EEA1D9698869EC1A /* DiskCleaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DiskCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C682A15D2E1E0C354BFEB2BD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D3463CF74FB64771B938D4D2 /* ScanResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResult.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		178D3B7F569095C4676CD0D7 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		34D849F9FAB01C790A0BFDCC /* DiskCleaner */ = {
+			isa = PBXGroup;
+			children = (
+				A86AE43C8F319647B12C252F /* DiskCleaner.entitlements */,
+				C682A15D2E1E0C354BFEB2BD /* Info.plist */,
+				9E7802FF7612AB08949A7EE4 /* App */,
+				9B901B32415D3C5805D2F494 /* Models */,
+				D1CA2D834E050A00E0E8F0D8 /* Scanner */,
+				178D3B7F569095C4676CD0D7 /* ViewModels */,
+				6F6B425F27E86DCDE2174EDC /* Views */,
+			);
+			path = DiskCleaner;
+			sourceTree = "<group>";
+		};
+		4783D2EFA8BF9800ACBE6829 = {
+			isa = PBXGroup;
+			children = (
+				34D849F9FAB01C790A0BFDCC /* DiskCleaner */,
+				68C7D7EF175BF5D4D3E76C86 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		68C7D7EF175BF5D4D3E76C86 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C49609F5EEA1D9698869EC1A /* DiskCleaner.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6F6B425F27E86DCDE2174EDC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+	);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		830E8F6591BE469DE0D3892A /* Scanners */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Scanners;
+			sourceTree = "<group>";
+		};
+		9B901B32415D3C5805D2F494 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				16389D714AE6FEDFDD770203 /* Category.swift */,
+				A24E17EACABB78273EFE620F /* FileItem.swift */,
+				17ED297A496719A70395646D /* FileManagerExtensions.swift */,
+				47CA03462C946EDFADF2E1E7 /* Formatters.swift */,
+				D3463CF74FB64771B938D4D2 /* ScanResult.swift */,
+				127C5FBCA54DE93B16072170 /* Theme.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9E7802FF7612AB08949A7EE4 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0037881DF68294C84C9AFF87 /* DiskCleanerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D1CA2D834E050A00E0E8F0D8 /* Scanner */ = {
+			isa = PBXGroup;
+			children = (
+				830E8F6591BE469DE0D3892A /* Scanners */,
+			);
+			path = Scanner;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		81E7A9CA73102D851DBD55E9 /* DiskCleaner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 896D707F04DB0A8EFF5A78BA /* Build configuration list for PBXNativeTarget "DiskCleaner" */;
+			buildPhases = (
+				3FA9D825D23E76EED3AEFE3F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DiskCleaner;
+			packageProductDependencies = (
+			);
+			productName = DiskCleaner;
+			productReference = C49609F5EEA1D9698869EC1A /* DiskCleaner.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		185F9F51BCAEAFDE50A46D1C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					81E7A9CA73102D851DBD55E9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = A98736C7F3A767D297E2918D /* Build configuration list for PBXProject "DiskCleaner" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4783D2EFA8BF9800ACBE6829;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 68C7D7EF175BF5D4D3E76C86 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				81E7A9CA73102D851DBD55E9 /* DiskCleaner */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3FA9D825D23E76EED3AEFE3F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45F928ADF6ADA30873D071E2 /* Category.swift in Sources */,
+39DB1212FD76F54B2C8FA3EF /* DiskCleanerApp.swift in Sources */,
+				C29259105106F811E37FF997 /* FileItem.swift in Sources */,
+				75F4238C205EC33E57131AAA /* FileManagerExtensions.swift in Sources */,
+				C871A0053FF8F93F30321D88 /* Formatters.swift in Sources */,
+				7F7D36984D42BEEE892FB4D3 /* ScanResult.swift in Sources */,
+				9D16C341AC6E8391013ADB15 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		146CF2FA21BA17D741B7BE87 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DiskCleaner/DiskCleaner.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = DiskCleaner/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diskcleanerapp;
+				PRODUCT_NAME = DiskCleaner;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		279DDCD31E87C3B131041BE6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		663E7CB52C9AA9B72B85BE94 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		CC8C01C01E95DEBB068CBB05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DiskCleaner/DiskCleaner.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = DiskCleaner/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diskcleanerapp;
+				PRODUCT_NAME = DiskCleaner;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		896D707F04DB0A8EFF5A78BA /* Build configuration list for PBXNativeTarget "DiskCleaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC8C01C01E95DEBB068CBB05 /* Debug */,
+				146CF2FA21BA17D741B7BE87 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A98736C7F3A767D297E2918D /* Build configuration list for PBXProject "DiskCleaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				279DDCD31E87C3B131041BE6 /* Debug */,
+				663E7CB52C9AA9B72B85BE94 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 185F9F51BCAEAFDE50A46D1C /* Project object */;
+}
