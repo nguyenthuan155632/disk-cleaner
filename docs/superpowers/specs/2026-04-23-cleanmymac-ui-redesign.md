@@ -114,7 +114,7 @@ The scanner must report per-category completion so the ring can fill incremental
 - Use a callback closure `onCategoryScanned: (Category) -> Void`
 - Use `withCheckedContinuation` per category and dispatch all, incrementing count as each completes
 
-**Recommended:** `AsyncStream<Category>` approach — the ViewModel iterates the stream and increments `scannedCategoryCount` + updates `animatedTotalSize` as each category completes.
+**Recommended:** `AsyncStream<ScanResult>` approach — the stream yields partial `ScanResult` objects (one per completed category), giving the ViewModel both the category info and accumulated size.
 
 **Scan method rewrite:**
 
@@ -124,9 +124,8 @@ func scan() async {
     scannedCategoryCount = 0
     var result = ScanResult()
     
-    for await category in scanner.scanStream() {
-        let items = // category's items
-        result.merge(items: items, for: category)
+    for await partialResult in scanner.scanStream() {
+        result = result.merged(with: partialResult)
         scannedCategoryCount += 1
         withAnimation(.spring(duration: 0.6, bounce: 0.3)) {
             animatedTotalSize = result.totalSize
@@ -137,6 +136,8 @@ func scan() async {
     scanState = .scanned
 }
 ```
+
+**Note on animatedTotalSize:** SwiftUI's `contentTransition(.numericText())` requires the text to change between integer-like values. Since `Int64` isn't `Animatable`, we use a `Double` proxy property `animatedTotalSize` and display it via `Text(formattedSize)` where `formattedSize` is computed from the Double. The `withAnimation` block drives the transition between values.
 
 ---
 
