@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2591282E4BDD8CC100FF112B /* ScanResultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF28452BF1151F7B9C29017D /* ScanResultTests.swift */; };
 		3239090885DB47B78DA68064 /* LargeFileScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A4E1BF8E5969FAA18DB5128 /* LargeFileScanner.swift */; };
 		39DB1212FD76F54B2C8FA3EF /* DiskCleanerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0037881DF68294C84C9AFF87 /* DiskCleanerApp.swift */; };
 		42F12CA651EAE746CC78A400 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FE482189322F34CFA36253 /* DashboardView.swift */; };
@@ -59,6 +60,7 @@
 		9147413F235EC82C7BC2535A /* FilterSortBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterSortBar.swift; sourceTree = "<group>"; };
 		A24E17EACABB78273EFE620F /* FileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileItem.swift; sourceTree = "<group>"; };
 		A86AE43C8F319647B12C252F /* DiskCleaner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DiskCleaner.entitlements; sourceTree = "<group>"; };
+		AF28452BF1151F7B9C29017D /* ScanResultTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScanResultTests.swift; sourceTree = "<group>"; };
 		BCB6B708912E3EA9B552D4CB /* DiskCleanerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DiskCleanerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C49609F5EEA1D9698869EC1A /* DiskCleaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DiskCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C682A15D2E1E0C354BFEB2BD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -168,6 +170,7 @@
 			isa = PBXGroup;
 			children = (
 				56FE772F8D2BA32F7A52C428 /* DiskCleanerPlaceholderTests.swift */,
+				AF28452BF1151F7B9C29017D /* ScanResultTests.swift */,
 			);
 			path = DiskCleanerTests;
 			sourceTree = "<group>";
@@ -187,8 +190,6 @@
 				78C98BBD8CA7A13496AEF913 /* PBXTargetDependency */,
 			);
 			name = DiskCleanerTests;
-			packageProductDependencies = (
-			);
 			productName = DiskCleanerTests;
 			productReference = BCB6B708912E3EA9B552D4CB /* DiskCleanerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -205,8 +206,6 @@
 			dependencies = (
 			);
 			name = DiskCleaner;
-			packageProductDependencies = (
-			);
 			productName = DiskCleaner;
 			productReference = C49609F5EEA1D9698869EC1A /* DiskCleaner.app */;
 			productType = "com.apple.product-type.application";
@@ -289,6 +288,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F130FDB42ED39B90E7C58866 /* DiskCleanerPlaceholderTests.swift in Sources */,
+				2591282E4BDD8CC100FF112B /* ScanResultTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -392,6 +392,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -464,6 +465,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

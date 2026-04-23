@@ -24,4 +24,12 @@ struct ScanResult {
             itemsByCategory[category]?.removeAll { items.contains($0) }
         }
     }
+
+    func merged(with other: ScanResult) -> ScanResult {
+        var merged = self
+        for (category, items) in other.itemsByCategory {
+            merged.itemsByCategory[category] = (merged.itemsByCategory[category] ?? []) + items
+        }
+        return merged
+    }
 }
