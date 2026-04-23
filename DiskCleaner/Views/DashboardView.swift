@@ -4,9 +4,8 @@ struct DashboardView: View {
     @Environment(AppViewModel.self) private var viewModel
 
     private let columns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
+        GridItem(.flexible(), spacing: 16),
+        GridItem(.flexible(), spacing: 16)
     ]
 
     var body: some View {
@@ -15,75 +14,43 @@ struct DashboardView: View {
         ZStack {
             Theme.background.ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                // Top banner
-                HStack(alignment: .center, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Junk Files Found")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(Theme.secondaryText)
-                            .textCase(.uppercase)
-                            .tracking(0.8)
-
-                        if viewModel.scanState == .scanning {
-                            ProgressView()
-                                .scaleEffect(0.8)
-                                .frame(height: 36)
-                        } else if viewModel.scanState == .idle {
-                            Text("—")
-                                .font(.system(size: 32, weight: .bold))
-                                .foregroundStyle(Theme.secondaryText)
-                        } else {
-                            Text(viewModel.scanResult.totalSize.formattedSize)
-                                .font(.system(size: 32, weight: .bold))
-                                .foregroundStyle(Theme.sizeAccent)
-                        }
-                    }
-
-                    Spacer()
-
-                    HStack(spacing: 10) {
-                        Button("Scan") {
+            ScrollView {
+                VStack(spacing: 24) {
+                    HeroPanelView(
+                        scanState: viewModel.scanState,
+                        scanProgress: viewModel.scanProgress,
+                        totalSize: viewModel.scanResult.totalSize,
+                        animatedTotalSize: viewModel.animatedTotalSize,
+                        scannedCategoryCount: viewModel.scannedCategoryCount,
+                        onScan: {
                             Task { await viewModel.scan() }
-                        }
-                        .buttonStyle(.bordered)
-                        .disabled(viewModel.scanState == .scanning)
-                        .tint(Theme.actionBlue)
-
-                        if viewModel.scanState == .scanned || viewModel.scanState == .deleting {
-                            Button("Clean All") {
-                                Task {
-                                    let all = Set(Category.allCases.flatMap { viewModel.scanResult.items(for: $0) })
-                                    await viewModel.delete(items: all)
-                                }
+                        },
+                        onCleanAll: {
+                            Task {
+                                let all = Set(Category.allCases.flatMap { viewModel.scanResult.items(for: $0) })
+                                await viewModel.delete(items: all)
                             }
-                            .buttonStyle(.borderedProminent)
-                            .tint(Theme.actionBlueDark)
-                            .disabled(viewModel.scanState == .deleting || viewModel.scanResult.totalSize == 0)
                         }
-                    }
-                }
-                .padding(20)
-                .background(Theme.cardSurface)
+                    )
 
-                Divider().background(Theme.cardBorder)
-
-                // Category grid
-                ScrollView {
-                    LazyVGrid(columns: columns, spacing: 12) {
-                        ForEach(Category.allCases) { category in
+                    LazyVGrid(columns: columns, spacing: 16) {
+                        ForEach(Array(Category.allCases.enumerated()), id: \.element.id) { index, category in
                             CategoryCardView(
                                 category: category,
                                 totalSize: viewModel.scanResult.totalSize(for: category),
                                 itemCount: viewModel.scanResult.itemCount(for: category),
-                                isScanning: viewModel.scanState == .scanning
+                                isScanning: viewModel.scanState == .scanning,
+                                scanProgress: viewModel.scanProgress
                             ) {
                                 viewModel.selectedCategory = category
                             }
+                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                            .animation(.easeInOut(duration: 0.3).delay(Double(index) * 0.05), value: viewModel.scanState == .scanned)
                         }
                     }
-                    .padding(20)
+                    .padding(.horizontal, 20)
                 }
+                .padding(.bottom, 24)
             }
         }
         .sheet(item: $vm.selectedCategory) { category in
