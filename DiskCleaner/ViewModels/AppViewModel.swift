@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 
 @Observable
 final class AppViewModel {
@@ -11,13 +12,29 @@ final class AppViewModel {
     var scanResult = ScanResult()
     var selectedCategory: Category? = nil
     var failedDeletions: Set<UUID> = []
+    var scannedCategoryCount: Int = 0
+    var scanProgress: Double {
+        Double(scannedCategoryCount) / Double(Category.allCases.count)
+    }
+    var animatedTotalSize: Int64 = 0
 
     private let scanner = DiskScanner()
 
     func scan() async {
         scanState = .scanning
+        scannedCategoryCount = 0
         failedDeletions = []
-        scanResult = await scanner.scan()
+        var result = ScanResult()
+
+        for await partialResult in scanner.scanStream() {
+            result = result.merged(with: partialResult)
+            scannedCategoryCount += 1
+            withAnimation(.spring(duration: 0.6, bounce: 0.3)) {
+                animatedTotalSize = result.totalSize
+            }
+        }
+
+        scanResult = result
         scanState = .scanned
     }
 

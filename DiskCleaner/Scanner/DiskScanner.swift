@@ -18,4 +18,34 @@ struct DiskScanner {
         result.itemsByCategory[.largeFiles]   = await largeItems
         return result
     }
+
+    func scanStream() -> AsyncStream<ScanResult> {
+        AsyncStream { continuation in
+            Task {
+                let categories = Category.allCases
+                for category in categories {
+                    let items: [FileItem]
+                    switch category {
+                    case .cache:
+                        items = await CacheScanner().scan()
+                    case .logs:
+                        items = await LogScanner().scan()
+                    case .temp:
+                        items = await TempScanner().scan()
+                    case .trash:
+                        items = await TrashScanner().scan()
+                    case .devArtifacts:
+                        items = await DevArtifactScanner().scan()
+                    case .largeFiles:
+                        items = await LargeFileScanner().scan()
+                    }
+
+                    var partialResult = ScanResult()
+                    partialResult.itemsByCategory[category] = items
+                    continuation.yield(partialResult)
+                }
+                continuation.finish()
+            }
+        }
+    }
 }
