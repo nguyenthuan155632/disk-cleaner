@@ -11,6 +11,9 @@ enum Theme {
     static let tertiaryText   = Color(hex: "9CA3AF")
     static let badgeBlue      = Color(hex: "60A5FA")
     static let badgeBlueBg    = Color(hex: "1A2744")
+    static let ringTrack      = Color(hex: "1A1D2E")
+    static let successGreen   = Color(hex: "22C55E")
+    static let gradientTop    = Color(hex: "252840")
 }
 
 extension Color {
